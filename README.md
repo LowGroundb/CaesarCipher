@@ -1,18 +1,27 @@
-## Getting Started
+# CaesarCipher (Java)
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A simple implementation of the classic Caesar shift cipher for encrypting and decrypting text by shifting letters by a fixed amount.
 
-## Folder Structure
+## How it works
+- For each alphabetic character, shift by `k` (wrap A–Z and a–z)
+- Non-letters can be preserved unchanged (if implemented)
+- Decryption uses shift `-k`
 
-The workspace contains two folders by default, where:
+## Build and Run (generic)
+```bash
+# Compile
+javac -d bin $(find src -name "*.java")
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+# Run (replace Main with your actual main class name)
+java -cp bin Main
+```
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+## Example
+Shift = 3
+- HELLO → KHOOR
+- khoor → hello (decrypt with -3)
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Ideas / Next steps
+- Command-line arguments: `--mode encrypt|decrypt --shift 3 --text "HELLO"`
+- Support reading from files/stdin
+- Add unit tests
